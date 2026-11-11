@@ -68,7 +68,7 @@ const LaunchAccountScreen = () => {
                     setIsValidatingKey(false);
                     setToLoad(null);
                     setIsValidationMessage("");
-                    router.navigate("/inside/");
+                    router.navigate("/");
                     
                 } else {
                     updateTokenCheckResult(TokenCheckReturnValues.ToCheck);    
@@ -148,7 +148,7 @@ const LaunchAccountScreen = () => {
                         if (saveUserData(objectResponse)) {
                             updateToken(objectResponse.token);
                             updateTokenCheckResult(TokenCheckReturnValues.ValidToken);
-                            router.navigate("/inside/");
+                            router.navigate("/");
                         } else {
                             console.log("deletion");
                             requestUserDeletion(objectResponse.token);
@@ -178,7 +178,7 @@ const LaunchAccountScreen = () => {
 
                 <View style={{ flexDirection: "row", justifyContent: "flex-start", alignItems: "center", marginTop: 10 }}>
                     <TouchableOpacity style={{ padding: 5, marginHorizontal: 10 }}
-                        onPress={() => router.navigate("/auth/WhyLivePenScreen")}
+                        onPress={() => router.navigate("WhyLivePenScreen")}
                     >
                         <Ionicons name="arrow-back" color={appContentColor1_1} size={25} />
                     </TouchableOpacity>

@@ -73,7 +73,7 @@ export default function RootLayout() {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
-        Authorization: "Token " + token,
+        "Authorization": "Token " + token,
       },
     })
       .then((response) => {
@@ -82,19 +82,19 @@ export default function RootLayout() {
           setTokenCheckResult(TokenCheckReturnValues.ValidToken);
           setIsWhereToGoDetermined(true);
           console.log("Valid Token Check!!!");
-          router.navigate("/inside/");
+          router.navigate("/");
         } else if (response.status == 400) {
           setToken("");
           setTokenCheckResult(TokenCheckReturnValues.InvalidToken);
           setIsWhereToGoDetermined(true);
           console.log("Invalid Token Check!!!");
-          router.navigate("/auth/WhyLivePenScreen");
+          router.navigate("/(auth)/WhyLivePenScreen");
         } else {
           setToken("");
           setTokenCheckResult(TokenCheckReturnValues.InvalidToken);
           setIsWhereToGoDetermined(true);
           console.log("Unclear Token Validation Result");
-          router.navigate("/auth/WhyLivePenScreen");
+          router.navigate("/(auth)/WhyLivePenScreen");
         }
       })
       .catch((error) => {
@@ -105,13 +105,13 @@ export default function RootLayout() {
         NetInfo.fetch().then((state) => {
           if (state.isInternetReachable && state.isConnected) {
             setIsServerAvailable(false);
-            router.navigate("/problem/ServiceProblemScreen");
+            router.navigate("/(problem)/ServiceProblemScreen");
           } else {
             setIsInternetConnectionAvailable(false);
-            router.navigate("/problem/InternetConnectionProblemScreen");       
+            router.navigate("/(problem)/InternetConnectionProblemScreen");       
           }
         }).catch((e) => {
-          router.navigate("/problem/ServiceProblemScreen");
+          router.navigate("/(problem)/ServiceProblemScreen");
         });
         
       });
@@ -128,11 +128,13 @@ export default function RootLayout() {
           setToken("");
           setIsWhereToGoDetermined(true);
           console.log("Undefined Token!!!");
+          router.navigate("/(auth)/WhyLivePenScreen");
         }
       })
       .catch((error) => {
         console.log(error);
         setIsWhereToGoDetermined(true);
+        router.navigate("/(auth)/WhyLivePenScreen");
       });
   };
 

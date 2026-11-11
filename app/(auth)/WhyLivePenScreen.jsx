@@ -18,7 +18,7 @@ const WhyLivePenScreen = () => {
 
             <TouchableOpacity style={{ flexDirection: "row", justifyContent: "center", alignItems: "center",
                 backgroundColor: appContentColor1_2, borderRadius: 10, paddingHorizontal: 7, paddingVertical: 5, marginVertical: 10 }}
-                onPress={() => router.push('/auth/LaunchAccountScreen')}
+                onPress={() => router.push('LaunchAccountScreen')}
             >
                 <Text style={{ color: alterAppContentColor1_2, fontSize: 17, paddingHorizontal: 7, paddingVertical: 5 }}> Start! </Text>
             </TouchableOpacity>

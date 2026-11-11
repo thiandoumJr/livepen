@@ -23,7 +23,7 @@ const Home = () => {
       </Text>
 
       <TouchableOpacity style={{ flexDirection: "column", alignItems: "center", justifyContent: "center", marginTop: 50 }}
-        onPress={() => router.push("/inside/ScreeningScreen")}>
+        onPress={() => router.push("ScreeningScreen")}>
         <Image source={require("../../assets/images/start-scanning.png")} resizeMode="cover" style={{ height: 200, width: 300, borderRadius: 40 }} />
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
           
